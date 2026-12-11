@@ -73,7 +73,7 @@ services:
       GF_DASHBOARDS_DEFAULT_HOME_DASHBOARD_PATH: /var/lib/grafana/dashboards/demo.json
       GF_USERS_ALLOW_SIGN_UP: "false"
       GF_AUTH_ANONYMOUS_ENABLED: "false"
-      GF_SERVER_ROOT_URL: https://grafana.meomeo.baby
+      # GF_SERVER_ROOT_URL: https://grafana.meomeo.baby
     volumes:
       - ./grafana/provisioning:/etc/grafana/provisioning:ro
       - ./grafana/dashboards:/var/lib/grafana/dashboards:ro
@@ -106,16 +106,16 @@ services:
       - "4040:4040"
     restart: unless-stopped
 
-  cloudflared:
-    image: cloudflare/cloudflared:2026.10.1
-    container_name: demo-tunnel
-    env_file:
-      - .env
-    command: tunnel --no-autoupdate run --token ${CLOUDFLARE_TOKEN}
-    networks:
-      - monitor-net
-      - app-net
-    restart: unless-stopped
+  # cloudflared:
+  #   image: cloudflare/cloudflared:2026.10.1
+  #   container_name: demo-tunnel
+  #   env_file:
+  #     - .env
+  #   command: tunnel --no-autoupdate run --token ${CLOUDFLARE_TOKEN}
+  #   networks:
+  #     - monitor-net
+  #     - app-net
+  #   restart: unless-stopped
 
   cadvisor:
     image: gcr.io/cadvisor/cadvisor:latest

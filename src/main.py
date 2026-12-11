@@ -82,7 +82,7 @@ class Handler(BaseHTTPRequestHandler):
     def _handle(self, path: str) -> Tuple[int, str]:
         if path == "/": return 200, "Demo"
 
-        if path == "/health": return 200, "Ok\n"
+        if path == "/healthz": return 200, "Ok\n"
 
         if path == "/work": 
             output = "Ok" if random.random() < 0.9 else "Error"
@@ -100,7 +100,7 @@ class Handler(BaseHTTPRequestHandler):
 
     def _response(self, status: int, body: str):
         data = body.encode()
-        self.send_response(200)
+        self.send_response(status)
         self.send_header("Content-Type", "text/plain; charset=utf-8")
         self.send_header("Content-Length", str(len(data)))
         self.end_headers()

@@ -63,7 +63,7 @@ docker compose ps
 
 | Thành phần | Địa chỉ | Cách kiểm tra |
 | --- | --- | --- |
-| Ứng dụng | [localhost:8000/health](http://localhost:8000/healthz) | Phản hồi `ok`. |
+| Ứng dụng | [localhost:8000/healthz](http://localhost:8000/healthz) | Phản hồi `ok`. |
 | Metrics | [localhost:8000/metrics](http://localhost:8000/metrics) | Hiển thị dữ liệu metrics dạng văn bản. |
 | Prometheus | [localhost:9090/targets](http://localhost:9090/targets) | Chờ khoảng 10–20 giây; target `python-app` và `prometheus` có trạng thái `UP`. |
 | Grafana | [localhost:3000](http://localhost:3000) | Đăng nhập bằng `GRAFANA_ACCOUNT` và `GRAFANA_PASS` trong `.env`. |
