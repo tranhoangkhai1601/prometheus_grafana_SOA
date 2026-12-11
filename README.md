@@ -1,3 +1,4 @@
+# [Link Youtube](https://www.youtube.com/watch?v=2H_whjx7W0E&list=PLZzA96fTFMpg)
 # Hướng dẫn setup Prometheus Grafana SOA
 
 ## 1. Chuẩn bị
